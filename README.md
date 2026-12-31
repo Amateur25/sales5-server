@@ -1,5 +1,18 @@
 # sales5-knowledge MCP
 
+## 公开产品库
+
+随仓库提供 2,404 张脱敏卡片（2,156 个型号、248 个系列），含 1,438 条技术参数和 642 条应用记录。型号索引见 [models.csv](models.csv)，结构化卡片见 [products.json](config/products.json)。来源回读只提供公开摘要。引用校验针对摘要，选型请另核厂商规格和适用条件。下文原始部署规模及查询案例仅供参考。
+
+安装依赖后执行以下命令即可使用打包数据。自建索引时请使用独立的数据库路径。
+
+~~~sh
+python -m pip install -r requirements.txt
+python -m sales5 serve --db data/sales5.sqlite --transport stdio
+~~~
+
+## 自建数据与检索说明
+
 本地 MCP 客户端可通过 stdio 查询产品卡和 SQLite 全文索引。远程接入可选 Streamable HTTP。部署示例位于 deploy/，本地使用只需要 Python 环境和自备数据。
 
 ## 本地接入
@@ -15,7 +28,7 @@ python -m sales5 serve --db ./data/sales5.sqlite --transport stdio
 
 在 MCP 客户端中将工作目录设为仓库根目录，命令设为虚拟环境的 Python 解释器，参数使用最后一行中 python 后面的各项。客户端负责启动进程。调用 get_sales5_coverage 检查数据覆盖情况。
 
-公开版的 config/products.json 是空列表。扫描和解析建立原文索引，结构化对比还需自行准备产品卡。下文统计和示例来自已有知识库。
+扫描和解析建立原文索引，结构化对比还需自行准备产品卡。下文统计和示例来自已有知识库。
 
 
 `sales5-knowledge` 让支持 MCP 的 AI 客户端查询产品资料、对比型号，并把每项参数追溯到规格书页码、工作表单元格或幻灯片。销售人员可以从客户的实验需求开始选型，技术支持人员可以直接按型号查原文。

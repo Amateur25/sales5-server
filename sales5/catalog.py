@@ -55,8 +55,8 @@ class Catalog:
             seen.add(record["id"])
             record = resolve_citations(deepcopy(record), active)
             record.setdefault("record_kind", "model" if len(record.get("models", [])) == 1 else "family")
-            record["provenance"] = "page_verified_product_record"
             registered = [active[source_id(item["relative_path"])] for item in citations]
+            record["provenance"] = "public_product_summary" if all(item["document_type"] == "public_card" for item in registered) else "page_verified_product_record"
             record["source_categories"] = list(dict.fromkeys(item["category"] for item in registered))
             record["source_document_types"] = list(dict.fromkeys(item["document_type"] for item in registered))
             record["source_brands"] = list(dict.fromkeys(item["brand"] for item in registered))
