@@ -1,4 +1,22 @@
-# 销售五部产品知识库 MCP
+# sales5-knowledge MCP
+
+本地 MCP 客户端可通过 stdio 查询产品卡和 SQLite 全文索引。远程接入可选 Streamable HTTP。部署示例位于 deploy/，本地使用只需要 Python 环境和自备数据。
+
+## 本地接入
+
+在项目根目录创建并激活 Python 3.11+ 虚拟环境，再安装依赖。已有数据库时可直接执行最后一行。首次建库时，把需要处理的文档放入 documents/，按顺序执行以下命令。
+
+~~~sh
+python -m pip install -r requirements.txt
+python -m sales5 scan --source ./documents --db ./data/sales5.sqlite
+python -m sales5 ingest --source ./documents --db ./data/sales5.sqlite
+python -m sales5 serve --db ./data/sales5.sqlite --transport stdio
+~~~
+
+在 MCP 客户端中将工作目录设为仓库根目录，命令设为虚拟环境的 Python 解释器，参数使用最后一行中 python 后面的各项。客户端负责启动进程。调用 get_sales5_coverage 检查数据覆盖情况。
+
+公开版的 config/products.json 是空列表。扫描和解析建立原文索引，结构化对比还需自行准备产品卡。下文统计和示例来自已有知识库。
+
 
 `sales5-knowledge` 让支持 MCP 的 AI 客户端查询产品资料、对比型号，并把每项参数追溯到规格书页码、工作表单元格或幻灯片。销售人员可以从客户的实验需求开始选型，技术支持人员可以直接按型号查原文。
 
@@ -116,6 +134,3 @@ flowchart TD
 
 `sales5-knowledge` 使用关键词规则和全文检索，提供目录候选及结构化参数对比。`sales5-hybrid` 从上游复制原文数据库并导入已发布产品卡，用多语言 E5 模型为每张产品卡生成 384 维向量，再用 RRF 合并关键词和向量排名。两个服务的原文搜索都使用全文索引。上游资料或产品卡更新后，混合检索服务需要重新构建和切换快照。
 
-## Public source distribution
-
-The metrics and queries above describe a reference deployment. Supply your own documents and build the index before querying. The seed catalog is empty. Deployment examples use placeholder hosts. Generate a fresh manifest when packaging your data.
