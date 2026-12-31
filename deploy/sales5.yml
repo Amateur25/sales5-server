@@ -1,0 +1,14 @@
+http:
+  routers:
+    sales5:
+      rule: "Host(`mcp.example.com`) && Path(`/mcp`)"
+      entryPoints: [websecure]
+      service: sales5
+      tls:
+        certResolver: letsencrypt
+  services:
+    sales5:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://sales5:8000"

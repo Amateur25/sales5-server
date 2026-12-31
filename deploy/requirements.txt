@@ -1,0 +1,3 @@
+# Serving imports parser modules without loading optional OCR/Office libraries.
+# MCP installs its HTTP runtime dependencies (including Starlette and Uvicorn).
+mcp==1.30.0

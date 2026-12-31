@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /srv/sales5/app
+test -s /srv/sales5/data/sales5.sqlite
+test -s /srv/sales5/.env
+
+podman build --ignorefile deploy/Dockerfile.dockerignore -f deploy/Dockerfile -t localhost/sales5-mcp:latest .
+systemctl restart sales5.service
+
+for attempt in {1..15}; do
+  if podman exec sales5 python -c 'import http.client; c = http.client.HTTPConnection("127.0.0.1", 8000, timeout=2); c.request("GET", "/mcp", headers={"Host": "mcp.example.com"}); raise SystemExit(c.getresponse().status != 401)' 2>/dev/null; then
+    exit 0
+  fi
+  sleep 1
+done
+
+journalctl -u sales5.service -n 30 --no-pager
+exit 1

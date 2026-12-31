@@ -1,0 +1,19 @@
+[Unit]
+Description=Sales5 Knowledge Base MCP
+
+[Container]
+ContainerName=sales5
+Image=localhost/sales5-mcp:latest
+Pull=never
+Network=sales5
+EnvironmentFile=/srv/sales5/.env
+Volume=/srv/sales5/data:/app/data:ro,Z
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

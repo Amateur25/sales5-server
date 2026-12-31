@@ -1,0 +1,30 @@
+name: sales5
+
+services:
+  sales5:
+    image: sales5-mcp:local
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    init: true
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SALES5_API_TOKEN: "${SALES5_API_TOKEN:?Set SALES5_API_TOKEN in .env to a random token of at least 32 characters}"
+      SALES5_ALLOWED_HOSTS: "${SALES5_ALLOWED_HOSTS:-127.0.0.1:8000,localhost:8000}"
+      SALES5_ALLOWED_ORIGINS: "${SALES5_ALLOWED_ORIGINS:-}"
+    volumes:
+      - type: bind
+        source: ../data
+        target: /app/data
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 30s

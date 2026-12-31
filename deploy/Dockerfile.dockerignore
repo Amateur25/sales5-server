@@ -1,0 +1,12 @@
+# The Docker build needs code and runtime requirements, never the snapshot or secrets.
+**
+!sales5/
+!sales5/**
+!config/
+!config/products.json
+!deploy/
+!deploy/requirements.txt
+!deploy/Dockerfile
+!deploy/Dockerfile.dockerignore
+**/__pycache__/
+**/*.pyc
